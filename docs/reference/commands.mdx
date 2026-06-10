@@ -1800,6 +1800,7 @@ All ports must be non-privileged integers between 1024 and 65535.
 | `NEMOCLAW_OLLAMA_PORT` | 11434 | Ollama inference |
 | `NEMOCLAW_OLLAMA_PROXY_PORT` | 11435 | Ollama auth proxy |
 | `NEMOCLAW_DASHBOARD_BIND` | *unset* (loopback) | Dashboard or API forward bind address. Set to `0.0.0.0` to opt in to remote bind for SSH-deployed hosts. |
+| `NEMOCLAW_API_BIND` | *unset* (loopback) | OpenAI-compatible API server bind address (port 8642). Set to `0.0.0.0` to bind on all interfaces for SSH-deployed or remote hosts. |
 
 If a port value is not a valid integer or falls outside the allowed range, the CLI exits with an error.
 `NEMOCLAW_GATEWAY_PORT` also cannot overlap the configured dashboard, vLLM, Ollama, or Ollama proxy ports, and cannot use the dashboard auto-allocation range `18789` through `18799` or the default inference/proxy ports `8000`, `11434`, and `11435`.
@@ -1813,6 +1814,11 @@ Binding the OpenShell gateway to `0.0.0.0` may make it reachable from other host
 `NEMOCLAW_DASHBOARD_BIND` controls the dashboard or API port forward bind address.
 By default the forward stays on `127.0.0.1` (loopback only).
 Set `NEMOCLAW_DASHBOARD_BIND=0.0.0.0` before `$$nemoclaw onboard` (or `$$nemoclaw <sandbox> connect`) to bind the forward on all interfaces, which is useful when the host is reached over SSH or a cloud workstation.
+Only `0.0.0.0` enables the remote bind; other values are ignored.
+
+`NEMOCLAW_API_BIND` controls the bind address for the OpenAI-compatible API server forward on port 8642.
+By default the forward stays on `127.0.0.1` (loopback only).
+Set `NEMOCLAW_API_BIND=0.0.0.0` before `$$nemoclaw onboard` (or `$$nemoclaw <sandbox> connect`) to bind the forward on all interfaces, making the OpenAI-compatible endpoint reachable from other hosts — useful when the host is accessed over SSH or as a cloud workstation.
 Only `0.0.0.0` enables the remote bind; other values are ignored.
 
 <AgentOnly variant="openclaw">

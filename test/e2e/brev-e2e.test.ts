@@ -28,7 +28,7 @@
  * Optional env vars:
  *   TEST_SUITE             — which test to run: full (default), deploy-cli, gpu,
  *                             credential-sanitization, telegram-injection, messaging-providers,
- *                             messaging-compatible-endpoint, dashboard-remote-bind, all
+ *                             messaging-compatible-endpoint, dashboard-remote-bind, api-remote-bind, all
  *   LAUNCHABLE_SETUP_SCRIPT — URL to setup script for launchable path (default: brev-launchable-ci-cpu.sh on main)
  *   BREV_MIN_VCPU          — Minimum vCPUs for CPU instance (default: 4)
  *   BREV_MIN_RAM           — Minimum RAM in GB for CPU instance (default: 16)
@@ -1236,6 +1236,16 @@ describe.runIf(hasRequiredVars && hasAuthenticatedBrev)("Brev E2E", () => {
     "dashboard forward binds to all interfaces for remote browser origins",
     () => {
       const output = runRemoteTest("test/e2e/test-dashboard-remote-bind.sh");
+      expect(output).toContain("PASS");
+      expect(output).not.toMatch(/FAIL:/);
+    },
+    300_000,
+  );
+
+  it.runIf(TEST_SUITE === "api-remote-bind")(
+    "OpenAI-compatible API forward binds to all interfaces when NEMOCLAW_API_BIND=0.0.0.0",
+    () => {
+      const output = runRemoteTest("test/e2e/test-api-remote-bind.sh");
       expect(output).toContain("PASS");
       expect(output).not.toMatch(/FAIL:/);
     },

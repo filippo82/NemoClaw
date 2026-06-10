@@ -336,7 +336,8 @@ export function createOnboardDashboardHelpers(deps: OnboardDashboardDeps): Onboa
   }
 
   function ensureAgentFixedForward(sandboxName: string, port: number, label: string): boolean {
-    return ensureFixedAgentForward(deps, sandboxName, port, label);
+    const bindAddress = process.env.NEMOCLAW_API_BIND === "0.0.0.0" ? "0.0.0.0" : undefined;
+    return ensureFixedAgentForward(deps, sandboxName, port, label, bindAddress);
   }
 
   function fetchGatewayAuthTokenFromSandbox(sandboxName: string): string | null {

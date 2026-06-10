@@ -24,8 +24,9 @@ export function ensureAgentFixedForward(
   sandboxName: string,
   port: number,
   label: string,
+  bindAddress?: string,
 ): boolean {
-  const forwardTarget = String(port);
+  const forwardTarget = bindAddress === "0.0.0.0" ? `0.0.0.0:${port}` : String(port);
   const stopForwardForSandbox = (portToStop: string | number) =>
     bestEffortForwardStopForSandbox(
       deps.runOpenshell,
